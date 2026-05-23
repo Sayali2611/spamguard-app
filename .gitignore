@@ -19,12 +19,6 @@ env/
 ENV/
 .venv/
 
-# Model files (too large for GitHub)
-*.pkl
-*.joblib
-*.h5
-*.hdf5
-*.pickle
 
 # IDE
 .vscode/
