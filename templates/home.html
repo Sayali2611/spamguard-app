@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SpamGuard AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Plus Jakarta Sans',sans-serif;
+
+    background:
+    radial-gradient(circle at top left,#dbeafe 0%,transparent 28%),
+    radial-gradient(circle at bottom right,#ede9fe 0%,transparent 28%),
+    linear-gradient(135deg,#f5f7ff,#eef2ff);
+
+    min-height:100vh;
+
+    color:#111827;
+
+    padding:22px;
+
+    overflow-x:hidden;
+
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#eef2ff;
+}
+
+::-webkit-scrollbar-thumb{
+    background:linear-gradient(135deg,#8b5cf6,#5b5cf0);
+    border-radius:20px;
+}
+
+/* MAIN */
+
+.main-container{
+
+    max-width:1450px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:260px 1fr;
+
+    gap:22px;
+
+}
+
+/* SIDEBAR */
+
+.sidebar{
+
+    background:rgba(255,255,255,0.58);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,0.7);
+
+    border-radius:34px;
+
+    padding:20px;
+
+    height:fit-content;
+
+    box-shadow:
+    0 10px 35px rgba(99,102,241,0.08);
+
+    position:sticky;
+    top:20px;
+
+}
+
+/* BRAND */
+
+.brand{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    margin-bottom:24px;
+
+}
+
+.logo{
+
+    width:72px;
+    height:72px;
+
+    border-radius:22px;
+
+    background:
+    linear-gradient(135deg,#5b5cf0,#8b5cf6);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:34px;
+
+    color:white;
+
+    box-shadow:
+    0 10px 25px rgba(91,92,240,0.25);
+
+    animation:floatLogo 4s ease-in-out infinite;
+
+}
+
+@keyframes floatLogo{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-5px);}
+    100%{transform:translateY(0px);}
+}
+
+.brand h1{
+
+    font-size:32px;
+
+    font-weight:800;
+
+}
+
+.brand p{
+
+    color:#6b7280;
+
+    margin-top:4px;
+
+    font-size:14px;
+
+}
+
+/* MENU */
+
+.menu{
+
+    display:flex;
+    flex-direction:column;
+
+    gap:0;
+
+    background:#f4f4f5;
+
+    padding:8px;
+
+    border-radius:24px;
+
+    margin-bottom:20px;
+
+}
+
+.menu-item{
+
+    padding:15px 18px;
+
+    border-radius:16px;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:#6b7280;
+
+    transition:0.3s;
+
+    cursor:pointer;
+
+}
+
+.menu-item:hover{
+
+    background:white;
+    transform:translateX(4px);
+
+}
+
+.menu-item.active{
+
+    background:
+    linear-gradient(135deg,#5b5cf0,#8b5cf6);
+
+    color:white;
+
+    box-shadow:
+    0 10px 25px rgba(91,92,240,0.18);
+
+}
+
+/* CARDS */
+
+.side-card{
+
+    background:rgba(255,255,255,0.72);
+
+    border:1px solid rgba(255,255,255,0.85);
+
+    border-radius:26px;
+
+    padding:22px;
+
+    margin-top:18px;
+
+    transition:0.3s;
+
+}
+
+.side-card:hover{
+    transform:translateY(-3px);
+}
+
+.side-card h3{
+
+    font-size:19px;
+
+    margin-bottom:12px;
+
+}
+
+.side-card p{
+
+    color:#6b7280;
+
+    line-height:1.8;
+
+    font-size:14px;
+
+}
+
+.side-card ul{
+
+    margin-left:18px;
+
+    margin-top:10px;
+
+}
+
+.side-card li{
+
+    color:#6b7280;
+
+    margin-bottom:12px;
+
+    line-height:1.6;
+
+}
+
+.side-btn{
+
+    width:100%;
+
+    border:none;
+
+    margin-top:18px;
+
+    padding:15px;
+
+    border-radius:18px;
+
+    background:
+    linear-gradient(135deg,#5b5cf0,#8b5cf6);
+
+    color:white;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+.side-btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+/* CONTENT */
+
+.content{
+
+    display:flex;
+    flex-direction:column;
+
+    gap:22px;
+
+}
+
+/* HERO */
+
+.hero{
+
+    background:rgba(255,255,255,0.62);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,0.7);
+
+    border-radius:34px;
+
+    padding:36px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:10px;
+
+    overflow:hidden;
+
+    position:relative;
+
+}
+
+.hero::before{
+
+    content:'';
+
+    position:absolute;
+
+    width:420px;
+    height:420px;
+
+    background:rgba(139,92,246,0.08);
+
+    border-radius:50%;
+
+    top:-180px;
+    right:-140px;
+
+}
+
+.hero::after{
+
+    content:'';
+
+    position:absolute;
+
+    width:180px;
+    height:180px;
+
+    background:rgba(91,92,240,0.08);
+
+    border-radius:50%;
+
+    bottom:-80px;
+    left:-60px;
+
+}
+
+.badge{
+
+    display:inline-block;
+
+    padding:11px 18px;
+
+    border-radius:16px;
+
+    background:#ede9fe;
+
+    color:#7c3aed;
+
+    font-weight:700;
+
+    font-size:13px;
+
+    margin-bottom:18px;
+
+    animation:pulse 3s infinite;
+
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.03);}
+    100%{transform:scale(1);}
+}
+
+.hero h2{
+
+    font-size:56px;
+
+    line-height:1.05;
+
+    font-weight:800;
+
+    max-width:760px;
+
+    letter-spacing:-2px;
+
+    margin-bottom:18px;
+
+}
+
+.hero p{
+
+    color:#6b7280;
+
+    line-height:1.9;
+
+    max-width:720px;
+
+}
+
+.hero-tags{
+
+    display:flex;
+
+    gap:12px;
+
+    margin-top:26px;
+
+    flex-wrap:wrap;
+
+}
+
+.hero-tag{
+
+    padding:12px 18px;
+
+    border-radius:16px;
+
+    background:white;
+
+    border:1px solid #e5e7eb;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    transition:0.3s;
+
+}
+
+.hero-tag:hover{
+    transform:translateY(-2px);
+}
+
+/* RIGHT */
+
+.hero-right{
+
+    position:relative;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    min-width:300px;
+
+}
+
+.mail-card{
+
+    width:220px;
+    height:220px;
+
+    border-radius:34px;
+
+    background:
+    linear-gradient(135deg,#f8fafc,#ede9fe);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    transform:rotate(10deg);
+
+    box-shadow:
+    0 20px 45px rgba(0,0,0,0.08);
+
+    position:relative;
+
+    animation:floatCard 5s ease-in-out infinite;
+
+}
+
+@keyframes floatCard{
+    0%{transform:rotate(10deg) translateY(0px);}
+    50%{transform:rotate(10deg) translateY(-10px);}
+    100%{transform:rotate(10deg) translateY(0px);}
+}
+
+.mail-icon{
+
+    font-size:95px;
+
+}
+
+.verify{
+
+    position:absolute;
+
+    width:76px;
+    height:76px;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(135deg,#8b5cf6,#7c3aed);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:white;
+
+    font-size:34px;
+
+    right:18px;
+    bottom:18px;
+
+    box-shadow:
+    0 10px 25px rgba(124,58,237,0.3);
+
+    animation:glow 2s infinite;
+
+}
+
+@keyframes glow{
+    0%{box-shadow:0 0 0 rgba(124,58,237,0.4);}
+    50%{box-shadow:0 0 25px rgba(124,58,237,0.5);}
+    100%{box-shadow:0 0 0 rgba(124,58,237,0.4);}
+}
+
+.float{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    animation:floatBubble 6s ease-in-out infinite;
+
+}
+
+@keyframes floatBubble{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-12px);}
+    100%{transform:translateY(0px);}
+}
+
+.float.one{
+
+    width:24px;
+    height:24px;
+
+    background:#8b5cf6;
+
+    top:50px;
+    left:20px;
+
+}
+
+.float.two{
+
+    width:20px;
+    height:20px;
+
+    background:#86efac;
+
+    bottom:70px;
+    left:10px;
+
+}
+
+.float.three{
+
+    width:18px;
+    height:18px;
+
+    background:#fdba74;
+
+    top:20px;
+    right:20px;
+
+}
+
+/* STATUS */
+
+.gmail-status{
+
+    background:rgba(255,255,255,0.62);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,0.7);
+
+    border-radius:28px;
+
+    padding:22px 26px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+.gmail-left{
+
+    display:flex;
+    align-items:center;
+    gap:18px;
+
+}
+
+.gmail-icon-box{
+
+    width:70px;
+    height:70px;
+
+    border-radius:22px;
+
+    background:
+    linear-gradient(135deg,#eef2ff,#ffffff);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:34px;
+
+}
+
+.gmail-left h3{
+
+    font-size:26px;
+
+}
+
+.gmail-left p{
+
+    color:#6b7280;
+
+    margin-top:4px;
+
+}
+
+.gmail-right{
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+}
+
+.connected{
+
+    padding:13px 22px;
+
+    border-radius:50px;
+
+    background:#dcfce7;
+
+    color:#16a34a;
+
+    font-weight:700;
+
+}
+
+.disconnected{
+
+    padding:13px 22px;
+
+    border-radius:50px;
+
+    background:#fee2e2;
+
+    color:#dc2626;
+
+    font-weight:700;
+
+}
+
+.disconnect-btn{
+
+    border:none;
+
+    padding:13px 20px;
+
+    border-radius:16px;
+
+    background:white;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 5px 15px rgba(0,0,0,0.05);
+
+    transition:0.3s;
+
+}
+
+.disconnect-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* PANEL */
+
+.panel{
+
+    background:rgba(255,255,255,0.62);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,0.7);
+
+    border-radius:32px;
+
+    padding:28px;
+
+}
+
+/* TABS */
+
+.tabs{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:14px;
+
+    margin-bottom:22px;
+
+}
+
+.tab{
+
+    border:none;
+
+    padding:16px;
+
+    border-radius:16px;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    background:#f3f4f6;
+
+    color:#6b7280;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+.tab.active{
+
+    background:
+    linear-gradient(135deg,#5b5cf0,#8b5cf6);
+
+    color:white;
+
+    box-shadow:
+    0 15px 30px rgba(91,92,240,0.2);
+
+}
+
+.tab-content{
+
+    display:none;
+
+    animation:fade 0.3s ease;
+
+}
+
+.tab-content.active{
+
+    display:block;
+
+}
+
+/* TEXTAREA */
+
+.textarea-box{
+
+    position:relative;
+
+}
+
+textarea{
+
+    width:100%;
+
+    min-height:220px;
+
+    border:none;
+
+    outline:none;
+
+    resize:vertical;
+
+    border-radius:22px;
+
+    background:white;
+
+    padding:24px;
+
+    font-size:15px;
+
+    line-height:1.9;
+
+    font-family:'Plus Jakarta Sans',sans-serif;
+
+    box-shadow:
+    inset 0 0 0 2px #f3f4f6;
+
+    transition:0.3s;
+
+}
+
+textarea:focus{
+
+    box-shadow:
+    inset 0 0 0 2px #c4b5fd;
+
+}
+
+textarea::placeholder{
+
+    color:#9ca3af;
+
+}
+
+.char-counter{
+
+    position:absolute;
+
+    right:20px;
+    bottom:16px;
+
+    color:#9ca3af;
+
+    font-size:13px;
+
+}
+
+/* QUICK */
+
+.quick{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-top:18px;
+
+    flex-wrap:wrap;
+
+}
+
+.quick button{
+
+    border:none;
+
+    padding:12px 15px;
+
+    border-radius:14px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+.quick button:hover{
+    transform:translateY(-2px);
+}
+
+.quick button:nth-child(1){
+
+    background:#fff1f2;
+    color:#e11d48;
+
+}
+
+.quick button:nth-child(2){
+
+    background:#f0fdf4;
+    color:#16a34a;
+
+}
+
+.quick button:nth-child(3){
+
+    background:#f3f4f6;
+    color:#4b5563;
+
+}
+
+/* ANALYZE */
+
+.analyze-btn{
+
+    width:100%;
+
+    border:none;
+
+    margin-top:20px;
+
+    padding:18px;
+
+    border-radius:18px;
+
+    background:
+    linear-gradient(135deg,#5b5cf0,#8b5cf6);
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:800;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    box-shadow:
+    0 18px 35px rgba(91,92,240,0.2);
+
+}
+
+.analyze-btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+/* GMAIL GRID */
+
+.gmail-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:14px;
+
+    width:100%;
+
+}
+
+.gmail-card{
+
+    border:none;
+
+    padding:24px;
+
+    border-radius:22px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    position:relative;
+
+    overflow:hidden;
+
+    min-width:0;
+
+}
+
+.gmail-card::before{
+
+    content:'';
+
+    position:absolute;
+
+    width:120px;
+    height:120px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,0.4);
+
+    top:-50px;
+    right:-30px;
+
+}
+
+.gmail-card:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.gmail-card h3{
+
+    font-size:21px;
+
+    margin-bottom:8px;
+
+}
+
+.gmail-card p{
+
+    color:#6b7280;
+
+    line-height:1.7;
+
+}
+
+.gmail-card span{
+
+    font-size:42px;
+
+}
+
+.gmail-card.primary{
+
+    background:
+    linear-gradient(135deg,#eef2ff,#ede9fe);
+
+}
+
+.gmail-card.secondary{
+
+    background:
+    linear-gradient(135deg,#fff7ed,#fff1f2);
+
+}
+
+/* LIVE STATUS */
+
+.live-indicator{
+
+    display:none;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-top:18px;
+
+    padding:16px 18px;
+
+    border-radius:18px;
+
+    background:#eef2ff;
+
+    font-weight:700;
+
+    color:#5b5cf0;
+
+}
+
+.live-dot{
+
+    width:12px;
+    height:12px;
+
+    border-radius:50%;
+
+    background:#5b5cf0;
+
+    animation:blink 1s infinite;
+
+}
+
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0.3;}
+    100%{opacity:1;}
+}
+
+/* RESULT */
+
+.result-card{
+
+    margin-top:26px;
+
+    border-radius:28px;
+
+    padding:28px;
+
+    animation:fade 0.4s ease;
+
+    max-width:100%;
+
+    overflow-x:hidden;
+
+}
+
+.safe{
+
+    background:
+    linear-gradient(135deg,#f0fdf4,#dcfce7);
+
+}
+
+.spam{
+
+    background:
+    linear-gradient(135deg,#fff1f2,#fee2e2);
+
+}
+
+.result-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:14px;
+
+    margin-bottom:20px;
+
+}
+
+.result-title{
+
+    font-size:30px;
+
+    font-weight:800;
+
+}
+
+.safe .result-title{
+
+    color:#16a34a;
+
+}
+
+.spam .result-title{
+
+    color:#dc2626;
+
+}
+
+.score{
+
+    background:white;
+
+    padding:13px 20px;
+
+    border-radius:16px;
+
+    font-weight:700;
+
+    box-shadow:
+    0 5px 15px rgba(0,0,0,0.05);
+
+}
+
+.mail-preview{
+
+    background:white;
+
+    padding:24px;
+
+    border-radius:20px;
+
+    color:#374151;
+
+    line-height:1.9;
+
+    max-height:320px;
+
+    overflow:auto;
+
+    white-space:pre-wrap;
+
+    word-wrap:break-word;
+
+    word-break:break-word;
+
+    overflow-wrap:break-word;
+
+}
+
+/* ERROR */
+
+.error{
+
+    margin-top:24px;
+
+    background:#fee2e2;
+
+    color:#dc2626;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    font-weight:700;
+
+}
+
+/* MODAL */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(15,23,42,0.55);
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    z-index:999;
+
+    padding:20px;
+
+}
+
+.modal-box{
+
+    width:92%;
+    max-width:600px;
+
+    background:white;
+
+    border-radius:28px;
+
+    padding:34px;
+
+    animation:fade 0.3s ease;
+
+}
+
+.modal-box h2{
+
+    font-size:34px;
+
+    margin-bottom:26px;
+
+}
+
+.step{
+
+    display:flex;
+
+    gap:16px;
+
+    margin-top:18px;
+
+}
+
+.step-number{
+
+    min-width:44px;
+    height:44px;
+
+    border-radius:14px;
+
+    background:
+    linear-gradient(135deg,#5b5cf0,#8b5cf6);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:white;
+
+    font-weight:800;
+
+}
+
+.step-text{
+
+    color:#6b7280;
+
+    line-height:1.8;
+
+}
+
+.close-btn{
+
+    width:100%;
+
+    border:none;
+
+    margin-top:28px;
+
+    padding:17px;
+
+    border-radius:18px;
+
+    background:
+    linear-gradient(135deg,#5b5cf0,#8b5cf6);
+
+    color:white;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+}
+
+/* FOOTER */
+
+.footer{
+
+    text-align:center;
+
+    color:#6b7280;
+
+    padding-bottom:8px;
+
+    font-size:14px;
+
+}
+
+/* LOADER */
+
+.loader{
+
+    width:18px;
+    height:18px;
+
+    border:2px solid rgba(255,255,255,0.4);
+
+    border-top:2px solid white;
+
+    border-radius:50%;
+
+    display:inline-block;
+
+    animation:spin 0.7s linear infinite;
+
+    vertical-align:middle;
+
+    margin-right:8px;
+
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+/* ANIMATION */
+
+@keyframes fade{
+
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* MOBILE */
+
+@media(max-width:1100px){
+
+    .main-container{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .sidebar{
+
+        position:relative;
+
+    }
+
+    .hero{
+
+        flex-direction:column;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .hero h2{
+
+        font-size:40px;
+
+    }
+
+    .gmail-grid,
+    .tabs{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .gmail-status{
+
+        flex-direction:column;
+        align-items:flex-start;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="logo">
+                🛡
+            </div>
+
+            <div>
+
+                <h1>SpamGuard</h1>
+
+                <p>AI Email Security</p>
+
+            </div>
+
+        </div>
+
+        <div class="menu">
+
+            <div class="menu-item active">
+                🏠 Dashboard
+            </div>
+
+            <div class="menu-item">
+                ✏ Paste Email
+            </div>
+
+            <div class="menu-item">
+                📬 Gmail Mode
+            </div>
+
+            <div class="menu-item">
+                ⚡ Live Monitoring
+            </div>
+
+        </div>
+
+        <div class="side-card">
+
+            <h3>🔐 Gmail Verification</h3>
+
+            <p>
+
+                Google may show an unverified app warning during first connection.
+                This is normal for testing applications.
+
+            </p>
+
+            <button class="side-btn" onclick="openModal()">
+
+                View Connection Steps
+
+            </button>
+
+        </div>
+
+        <div class="side-card">
+
+            <h3>⚡ Smart Features</h3>
+
+            <ul>
+
+                <li>Real-time spam detection</li>
+                <li>Gmail integration</li>
+                <li>AI confidence score</li>
+                <li>Live inbox monitoring</li>
+                <li>Email threat analysis</li>
+
+            </ul>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="content">
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div>
+
+                <div class="badge">
+                    ✨ AI Powered Protection
+                </div>
+
+                <h2>
+
+                    Detect Spam Emails
+                    With Smart AI Protection
+
+                </h2>
+
+                <p>
+
+                    Advanced AI-powered email security system that scans,
+                    analyzes, and detects suspicious emails in real time.
+                    Protect your inbox from phishing, scams, and harmful threats.
+
+                </p>
+
+                <div class="hero-tags">
+
+                    <div class="hero-tag">
+                        ⚡ Real-Time Detection
+                    </div>
+
+                    <div class="hero-tag">
+                        🔒 Gmail Security
+                    </div>
+
+                    <div class="hero-tag">
+                        🤖 AI Analysis
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-right">
+
+                <div class="float one"></div>
+                <div class="float two"></div>
+                <div class="float three"></div>
+
+                <div class="mail-card">
+
+                    <div class="mail-icon">
+                        ✉
+                    </div>
+
+                    <div class="verify">
+                        ✔
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- STATUS -->
+
+        <section class="gmail-status">
+
+            <div class="gmail-left">
+
+                <div class="gmail-icon-box">
+                    📧
+                </div>
+
+                <div>
+
+                    <h3>Gmail Integration</h3>
+
+                    <p>
+
+                        Analyze your real emails instantly
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="gmail-right">
+
+                {% if authenticated %}
+
+                <div class="connected">
+                    ✔ Connected
+                </div>
+
+                <button class="disconnect-btn" onclick="logout()">
+
+                    Disconnect
+
+                </button>
+
+                {% else %}
+
+                <div class="disconnected">
+                    ⚠ Not Connected
+                </div>
+
+                <button class="disconnect-btn" onclick="location.href='/login'">
+
+                    Connect Gmail
+
+                </button>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+        <!-- PANEL -->
+
+        <section class="panel">
+
+            <div class="tabs">
+
+                <button class="tab active" data-tab="manual">
+
+                    ✏ Paste Email
+
+                </button>
+
+                <button class="tab" data-tab="gmail">
+
+                    📬 Gmail Mode
+
+                </button>
+
+            </div>
+
+            <!-- MANUAL -->
+
+            <div class="tab-content active" id="manual-tab">
+
+                <div class="textarea-box">
+
+                    <textarea
+                    id="emailText"
+                    placeholder="Paste suspicious or normal email content here..."></textarea>
+
+                    <div class="char-counter">
+
+                        <span id="charCount">0</span> characters
+
+                    </div>
+
+                </div>
+
+                <div class="quick">
+
+                    <button onclick="setExample('spam')">
+                        🚨 Spam Example
+                    </button>
+
+                    <button onclick="setExample('ham')">
+                        🛡 Safe Example
+                    </button>
+
+                    <button onclick="clearText()">
+                        🗑 Clear
+                    </button>
+
+                </div>
+
+                <button class="analyze-btn" id="analyzeBtn">
+
+                    🔍 Analyze Email
+
+                </button>
+
+            </div>
+
+            <!-- GMAIL -->
+
+            <div class="tab-content" id="gmail-tab">
+
+                {% if authenticated %}
+
+                <div class="gmail-grid">
+
+                    <button class="gmail-card primary" id="recentBtn">
+
+                        <div>
+
+                            <h3>Check Latest Email</h3>
+
+                            <p>
+
+                                Fetch and analyze your latest email
+
+                            </p>
+
+                        </div>
+
+                        <span>›</span>
+
+                    </button>
+
+                    <button class="gmail-card secondary" id="liveBtn">
+
+                        <div>
+
+                            <h3 id="liveTitle">Start Live Monitoring</h3>
+
+                            <p>
+
+                                Auto-analyze emails every 10 seconds
+
+                            </p>
+
+                        </div>
+
+                        <span>›</span>
+
+                    </button>
+
+                </div>
+
+                <div class="live-indicator" id="liveIndicator">
+
+                    <div class="live-dot"></div>
+
+                    Live Monitoring Active • Scanning Inbox...
+
+                </div>
+
+                {% else %}
+
+                <button
+                class="analyze-btn"
+                onclick="location.href='/login'">
+
+                    🔗 Connect Gmail
+
+                </button>
+
+                {% endif %}
+
+            </div>
+
+            <!-- RESULT -->
+
+            <div id="resultArea"></div>
+
+        </section>
+
+        <div class="footer">
+
+            🛡 SpamGuard AI • Smart Email Threat Detection System
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-box">
+
+        <h2>🔐 Gmail Connection Guide</h2>
+
+        <div class="step">
+
+            <div class="step-number">
+                1
+            </div>
+
+            <div class="step-text">
+
+                Click <b>Connect Gmail</b>
+                to begin authentication.
+
+            </div>
+
+        </div>
+
+        <div class="step">
+
+            <div class="step-number">
+                2
+            </div>
+
+            <div class="step-text">
+
+                If Google shows
+                <b>"This app isn't verified"</b>,
+                click <b>Continue</b>.
+
+            </div>
+
+        </div>
+
+        <div class="step">
+
+            <div class="step-number">
+                3
+            </div>
+
+            <div class="step-text">
+
+                Press <b>Allow Access</b>
+                to securely connect Gmail.
+
+            </div>
+
+        </div>
+
+        <div class="step">
+
+            <div class="step-number">
+                4
+            </div>
+
+            <div class="step-text">
+
+                SpamGuard AI will now
+                analyze your emails in real-time.
+
+            </div>
+
+        </div>
+
+        <button class="close-btn" onclick="closeModal()">
+
+            Got It
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* TABS */
+
+document.querySelectorAll('.tab').forEach(tab=>{
+
+    tab.addEventListener('click',()=>{
+
+        document.querySelectorAll('.tab')
+        .forEach(t=>t.classList.remove('active'));
+
+        document.querySelectorAll('.tab-content')
+        .forEach(c=>c.classList.remove('active'));
+
+        tab.classList.add('active');
+
+        document.getElementById(
+            tab.dataset.tab + '-tab'
+        ).classList.add('active');
+
+    });
+
+});
+
+/* ELEMENTS */
+
+const emailText=document.getElementById('emailText');
+const charCount=document.getElementById('charCount');
+const resultArea=document.getElementById('resultArea');
+
+const analyzeBtn=document.getElementById('analyzeBtn');
+const recentBtn=document.getElementById('recentBtn');
+const liveBtn=document.getElementById('liveBtn');
+
+const liveIndicator=document.getElementById('liveIndicator');
+const liveTitle=document.getElementById('liveTitle');
+
+/* COUNT */
+
+if(emailText){
+
+    emailText.addEventListener('input',()=>{
+
+        charCount.innerText=
+        emailText.value.length;
+
+    });
+
+}
+
+/* RESULT */
+
+function showResult(label,confidence,body=null){
+
+    const spam=
+    label.toLowerCase()==='spam';
+
+    resultArea.innerHTML=`
+
+    <div class="result-card ${spam ? 'spam' : 'safe'}">
+
+        <div class="result-top">
+
+            <div class="result-title">
+
+                ${spam
+                ? '🚨 Spam Detected'
+                : '✅ Safe Email'}
+
+            </div>
+
+            <div class="score">
+
+                Confidence:
+                ${confidence}%
+
+            </div>
+
+        </div>
+
+        ${body
+        ?
+        `
+        <div class="mail-preview">
+
+            ${escapeHtml(body)}
+
+        </div>
+        `
+        :
+        ''}
+
+    </div>
+
+    `;
+
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+/* ERROR */
+
+function showError(msg){
+
+    resultArea.innerHTML=`
+
+    <div class="error">
+
+        ⚠ ${msg}
+
+    </div>
+
+    `;
+
+}
+
+/* EXAMPLES */
+
+function setExample(type){
+
+    if(type==='spam'){
+
+        emailText.value=
+        'Congratulations! You won a FREE iPhone 15. Click this suspicious link now to claim your reward before it expires.';
+
+    }else{
+
+        emailText.value=
+        'Hello team, tomorrow meeting is scheduled at 3PM. Please bring updated reports and project files.';
+
+    }
+
+    charCount.innerText=
+    emailText.value.length;
+
+}
+
+function clearText(){
+
+    emailText.value='';
+
+    charCount.innerText='0';
+
+    resultArea.innerHTML='';
+
+}
+
+/* BUTTON LOADING */
+
+function setLoading(button,text){
+
+    button.disabled=true;
+
+    button.innerHTML=`
+    <span class="loader"></span>
+    ${text}
+    `;
+
+}
+
+function resetButton(button,text){
+
+    button.disabled=false;
+
+    button.innerHTML=text;
+
+}
+
+/* ANALYZE */
+
+if(analyzeBtn){
+
+    analyzeBtn.addEventListener('click',async()=>{
+
+        const text=emailText.value.trim();
+
+        if(!text){
+
+            showError('Please paste email content');
+
+            return;
+
+        }
+
+        setLoading(
+            analyzeBtn,
+            'Analyzing Email...'
+        );
+
+        try{
+
+            const res=await fetch('/predict',{
+
+                method:'POST',
+
+                headers:{
+                    'Content-Type':'application/json'
+                },
+
+                body:JSON.stringify({
+                    text:text
+                })
+
+            });
+
+            const data=await res.json();
+
+            if(data.result){
+
+                showResult(
+                    data.result,
+                    data.confidence,
+                    text
+                );
+
+            }else{
+
+                showError(data.error);
+
+            }
+
+        }catch{
+
+            showError('Server connection failed');
+
+        }
+
+        resetButton(
+            analyzeBtn,
+            '🔍 Analyze Email'
+        );
+
+    });
+
+}
+
+/* RECENT */
+
+if(recentBtn){
+
+    recentBtn.addEventListener('click',async()=>{
+
+        setLoading(
+            recentBtn,
+            'Loading...'
+        );
+
+        try{
+
+            const res=
+            await fetch('/check-recent');
+
+            const data=
+            await res.json();
+
+            if(data.result){
+
+                showResult(
+                    data.result,
+                    data.confidence,
+                    data.body
+                );
+
+            }else{
+
+                showError(data.error);
+
+            }
+
+        }catch{
+
+            showError('Failed to fetch recent email');
+
+        }
+
+        resetButton(
+            recentBtn,
+            `
+            <div>
+                <h3>Check Latest Email</h3>
+                <p>Fetch and analyze your latest email</p>
+            </div>
+            <span>›</span>
+            `
+        );
+
+    });
+
+}
+
+/* LIVE */
+
+let liveInterval=null;
+
+if(liveBtn){
+
+    liveBtn.addEventListener('click',()=>{
+
+        if(liveInterval){
+
+            clearInterval(liveInterval);
+
+            liveInterval=null;
+
+            liveTitle.innerText=
+            'Start Live Monitoring';
+
+            liveIndicator.style.display='none';
+
+            return;
+
+        }
+
+        liveTitle.innerText=
+        'Stop Monitoring';
+
+        liveIndicator.style.display='flex';
+
+        liveInterval=setInterval(async()=>{
+
+            try{
+
+                const res=
+                await fetch('/check-recent');
+
+                const data=
+                await res.json();
+
+                if(data.result){
+
+                    showResult(
+                        data.result,
+                        data.confidence,
+                        data.body
+                    );
+
+                }
+
+            }catch(err){}
+
+        },10000);
+
+    });
+
+}
+
+/* LOGOUT */
+
+function logout(){
+
+    fetch('/logout')
+    .then(()=>location.reload());
+
+}
+
+/* MODAL */
+
+function openModal(){
+
+    document.getElementById('modal')
+    .style.display='flex';
+
+}
+
+function closeModal(){
+
+    document.getElementById('modal')
+    .style.display='none';
+
+}
+
+window.onclick=function(e){
+
+    if(e.target===document.getElementById('modal')){
+
+        closeModal();
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
